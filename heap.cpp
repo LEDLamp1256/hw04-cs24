@@ -8,13 +8,47 @@ using std::cout;
 // Builds a heap from the range [start, end) using the heapify algorithm
 // Should run in O(n) time
 Heap::Heap(std::vector<int>::iterator start, std::vector<int>::iterator end){
-
+  vdata = std::vector<int>(start, end);
+  for(int i = vdata.size()/2 - 1; i >= 0; i--){
+    int j = i;
+    while(true){
+      int left = 2*j+1;
+      int right = 2*j+2;
+      int smallest = j;
+      if(left < vdata.size() && vdata[left] < vdata[smallest]) {
+        smallest = left;
+      }
+      if(right < vdata.size() && vdata[right] < vdata[smallest]) {
+        smallest = right;
+      }
+      if(smallest == j){
+        break;
+      }
+      int temp = vdata[j];
+      vdata[j] = vdata[smallest];
+      vdata[smallest] = temp;
+      j = smallest;
+    }
+  }
 }
 
 // Pushes a value into the heap, then ensures
 // the heap is correctly arranged
 void Heap::push(int value){
-
+  vdata.push_back(value);
+  int i = vdata.size() - 1;
+  while(i > 0){
+    int parent = (i-1)/2;
+    if(vdata[i] < vdata[parent]){
+      int temp = vdata[i];
+      vdata[i] = vdata[parent];
+      vdata[parent] = temp;
+      i = parent;
+    }
+    else{
+      break;
+    }
+  }
 }
 
 // Pops the minimum value off the heap
@@ -24,23 +58,23 @@ void Heap::pop(){
   vdata[0] = vdata[vdata.size()-1];
   vdata.pop_back();
   int i = 0;
-  while(true){ //heapify downward to fix da heap structure
+  while(true){ 
     int left = 2*i+1;
     int right = 2*i+2;
-    int largest = i;
-    if (left < vdata.size() && vdata[left] > vdata[largest]) {
-      largest = left;
+    int smallest = i;
+    if(left < vdata.size() && vdata[left] < vdata[smallest]) {
+      smallest = left;
     }
-    if (right < vdata.size() && vdata[right] > vdata[largest]) {
-      largest = right;
+    if(right < vdata.size() && vdata[right] < vdata[smallest]) {
+      smallest = right;
     }
-    if (largest == i){
+    if(smallest == i){
       break;
     }
     int temp = vdata[i];
-    vdata[i] = vdata[largest];
-    vdata[largest] = temp;
-    i = largest;
+    vdata[i] = vdata[smallest];
+    vdata[smallest] = temp;
+    i = smallest;
   }
 }
 
